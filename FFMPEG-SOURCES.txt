@@ -19,6 +19,9 @@ Build publisher: https://github.com/BtbN/FFmpeg-Builds
 Upstream release:
 https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-10-26-14-25
 Archive: ffmpeg-n9.0.2-36-g6882969ce9-win64-gpl-9.0.zip
+Retained exact-binary mirror (used by setup):
+https://github.com/fleecewtf/File-Converter/releases/download/ffmpeg-9.0.2-btbn-20261026/ffmpeg-n9.0.2-36-g6882969ce9-win64-gpl-9.0.zip
+This is a byte-identical mirror; the upstream provenance remains above.
 Archive SHA-256:
 10a8e6c92d82ab5af285e736f63a871db30568d311b33a87b0ecb2477ceb8292
 Version banner: n9.0.2-36-g6882969ce9-20261026

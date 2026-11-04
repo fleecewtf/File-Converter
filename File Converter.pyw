@@ -37,7 +37,7 @@ ERROR_LOG_PATH = RUNTIME_DIR / "error.log"
 ARCHIVE_WORK_ROOT = RUNTIME_DIR / "work"
 ARCHIVE_WORK_PREFIX = "archive-"
 APP_TITLE = "File Converter"
-APP_VERSION = "1.0.16"
+APP_VERSION = "1.0.17"
 APP_MUTEX_NAMES = (
     r"Global\FleeceFileConverterApp",
     r"Local\FleeceFileConverterApp",
@@ -46,19 +46,19 @@ APP_MUTEX_HANDLE = None
 ERROR_ACCESS_DENIED = 5
 ERROR_ALREADY_EXISTS = 183
 EXPECTED_PRIVATE_PACKAGES = {
-    "brotli": "1.2.0",
+    "brotli": "1.2.1",
     "inflate64": "1.0.4",
     "multivolumefile": "0.2.3",
-    "pillow": "12.3.0",
-    "pillow-heif": "1.8.0",
+    "pillow": "13.0.0",
+    "pillow-heif": "1.8.1",
     "psutil": "7.2.2",
-    "py7zr": "1.1.3",
+    "py7zr": "1.1.4",
     "pybcj": "1.0.8",
-    "pycryptodomex": "3.23.0",
+    "pycryptodomex": "3.24.1",
     "pyppmd": "1.3.1",
-    "pyside6-essentials": "6.11.2",
-    "shiboken6": "6.11.2",
-    "texttable": "1.7.0",
+    "pyside6-essentials": "6.12.0",
+    "shiboken6": "6.12.0",
+    "texttable": "1.7.2",
 }
 
 
@@ -1990,7 +1990,7 @@ def convert_file(
 
 
 def run_self_test(folder: Path) -> int:
-    assert APP_VERSION == "1.0.16"
+    assert APP_VERSION == "1.0.17"
     folder.mkdir(parents=True, exist_ok=True)
     if verify_private_package_manifest() != EXPECTED_PRIVATE_PACKAGES:
         raise RuntimeError("The private package manifest check did not finish.")

@@ -2,7 +2,7 @@
 
 # file converter
 
-Current release: **v1.0.16**. Includes pinned FFmpeg binary verification and its matching source and license notices.
+Current release: **v1.0.17**. Updates Python, Qt, image and archive dependencies, including Brotli and Pillow security fixes; uses a retained verified FFmpeg download.
 
 **Small installer:** Download the small installer ZIP, extract the entire folder, run `Installer.bat`, accept the Terms and bundled Tool License, wait for final checks, then open the folder-local shortcut. Setup keeps its runtime private without changing system Python or PATH or requiring administrator access. Rerun it to repair or refresh a moved shortcut. Keep the full path at most 72 characters, without percent signs. The small installer retains this tool's documented architecture support; File Converter remains x64-only.
 
@@ -45,7 +45,7 @@ Keep the full extracted folder path at 72 characters or fewer so Windows can ins
 
 Setup keeps the private Python runtime, dependencies, settings, and every app component inside the extracted folder. It does not require administrator access, change PATH, or install global Python packages. The generated folder-local shortcut starts the app directly with that private runtime, so Microsoft Store or system Python is not required.
 
-Setup pins and verifies official Python 3.14.7, pip, the complete private PySide6-Essentials, Pillow, pillow-heif, and py7zr dependency set, FFmpeg, and FFprobe. Downloaded runtime archives are checked against pinned SHA-256 hashes before use.
+Setup pins and verifies official Python 3.14.10, pip, the complete private PySide6-Essentials, Pillow, pillow-heif, and py7zr dependency set, FFmpeg, and FFprobe. Downloaded runtime archives are checked against pinned SHA-256 hashes before use.
 
 Setup and repair also require the bundled, hash-verified dependency lock file. Every downloaded Python wheel must match its approved SHA-256 hash, including transitive dependencies. Keep the entire extracted folder together; no account or global Python installation is needed.
 
@@ -67,7 +67,7 @@ The original input is never overwritten. Animation is preserved when the output 
 
 Both download options use the same [Python app source](File%20Converter.pyw). [ReadyLauncher.cs](ReadyLauncher.cs) is the complete C# source of the ready-to-run EXE launcher; it starts that app with the bundled private Python runtime. The EXE does not replace the Python application with native machine code.
 
-The release's [File-Converter-v1.0.16-Source.zip](https://github.com/fleecewtf/File-Converter/releases/download/v1.0.16/File-Converter-v1.0.16-Source.zip) includes both sources, setup/dependency definitions, licenses, and assets, without installed runtimes, user data, or developer tests. The same source is mirrored on GitLab. Fleece's source-available Tool License applies; this is not an open-source license.
+The release's [File-Converter-v1.0.17-Source.zip](https://github.com/fleecewtf/File-Converter/releases/download/v1.0.17/File-Converter-v1.0.17-Source.zip) includes both sources, setup/dependency definitions, licenses, and assets, without installed runtimes, user data, or developer tests. The same source is mirrored on GitLab. Fleece's source-available Tool License applies; this is not an open-source license.
 
 To compile the x64 launcher with Windows .NET Framework:
 

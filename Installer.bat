@@ -78,27 +78,27 @@ set "VENV=%ROOT%.venv"
 set "POWERSHELL_EXE=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 set "CURL_EXE=%SystemRoot%\System32\curl.exe"
 set "ROBOCOPY_EXE=%SystemRoot%\System32\robocopy.exe"
-set "PYTHON_VERSION=3.14.7"
-set "PYSIDE_VERSION=6.11.2"
+set "PYTHON_VERSION=3.14.10"
+set "PYSIDE_VERSION=6.12.0"
 set "PYSIDE_DISTRIBUTION=PySide6-Essentials"
-set "PILLOW_VERSION=12.3.0"
-set "PILLOW_HEIF_VERSION=1.8.0"
-set "PY7ZR_VERSION=1.1.3"
-set "BROTLI_VERSION=1.2.0"
+set "PILLOW_VERSION=13.0.0"
+set "PILLOW_HEIF_VERSION=1.8.1"
+set "PY7ZR_VERSION=1.1.4"
+set "BROTLI_VERSION=1.2.1"
 set "INFLATE64_VERSION=1.0.4"
 set "MULTIVOLUMEFILE_VERSION=0.2.3"
 set "PSUTIL_VERSION=7.2.2"
 set "PYBCJ_VERSION=1.0.8"
-set "PYCRYPTODOMEX_VERSION=3.23.0"
+set "PYCRYPTODOMEX_VERSION=3.24.1"
 set "PYPPMD_VERSION=1.3.1"
-set "SHIBOKEN_VERSION=6.11.2"
-set "TEXTTABLE_VERSION=1.7.0"
+set "SHIBOKEN_VERSION=6.12.0"
+set "TEXTTABLE_VERSION=1.7.2"
 set "PYTHON_PACKAGES=%PYSIDE_DISTRIBUTION%==%PYSIDE_VERSION% shiboken6==%SHIBOKEN_VERSION% Pillow==%PILLOW_VERSION% pillow-heif==%PILLOW_HEIF_VERSION% py7zr==%PY7ZR_VERSION% texttable==%TEXTTABLE_VERSION% pycryptodomex==%PYCRYPTODOMEX_VERSION% brotli==%BROTLI_VERSION% psutil==%PSUTIL_VERSION% pyppmd==%PYPPMD_VERSION% pybcj==%PYBCJ_VERSION% multivolumefile==%MULTIVOLUMEFILE_VERSION% inflate64==%INFLATE64_VERSION%"
 set "PYPI_INDEX=https://pypi.org/simple"
-set "PIP_WHEEL_URL=https://files.pythonhosted.org/packages/f3/6e/1736e5b4ae2b778ef2f81c47d797de9f891d4d8acb047a24ca37a60294dd/pip-26.2.1-py3-none-any.whl"
-set "PIP_WHEEL_SHA256=71138ADF1F4CA900CDB7D289C21B7494329F2332B6D85F0E1C42108C0384ED3E"
+set "PIP_WHEEL_URL=https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl"
+set "PIP_WHEEL_SHA256=F3B60B20FFAADD4415ED7957212A38AC63FA4C5FA375BD0F4A797777940FAD13"
 set "FFMPEG_VERSION=n9.0.2-36-g6882969ce9-20261026"
-set "FFMPEG_URL=https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-10-26-14-25/ffmpeg-n9.0.2-36-g6882969ce9-win64-gpl-9.0.zip"
+set "FFMPEG_URL=https://github.com/fleecewtf/File-Converter/releases/download/ffmpeg-9.0.2-btbn-20261026/ffmpeg-n9.0.2-36-g6882969ce9-win64-gpl-9.0.zip"
 set "FFMPEG_SHA256=10A8E6C92D82AB5AF285E736F63A871DB30568D311B33A87B0ECB2477CEB8292"
 set "FFMPEG_EXE_SHA256=10B9E38681AC8F73109291EDBD88AEA2E3F32CE04B562D1A6DF679D76F455910"
 set "FFPROBE_EXE_SHA256=BC7540799B82E4F92F6273147014BA37B6C2C8A1B2BE0477EFD56CAFD2D1B93E"
@@ -114,8 +114,8 @@ goto Failed
 
 :ArchitectureX64
 set "ARCH=x64"
-set "PYTHON_URL=https://www.python.org/ftp/python/3.14.7/python-3.14.7-embed-amd64.zip"
-set "PYTHON_SHA256=D297E5FF019966817AD8502465176139F2D3D840FA4ED84B13BED399A6AB1F15"
+set "PYTHON_URL=https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip"
+set "PYTHON_SHA256=90905E64A840557D8C1BC4F5B74DB3D7EE85E3FFB217611CAC1C7813ACEA4159"
 goto ArchitectureReady
 
 :ArchitectureReady
@@ -554,7 +554,7 @@ if not exist "%~1\pip.whl" exit /b 1
 set "EMBEDDED_PIP=%~1\pip.whl"
 call :VerifyFileHash "%%EMBEDDED_PIP%%" "%%PIP_WHEEL_SHA256%%"
 if errorlevel 1 exit /b 1
-"%~1\python.exe" -I -c "import os, sys, struct, site, sysconfig; ok = sys.implementation.name == 'cpython' and sys.version_info[:3] == (3, 14, 7) and struct.calcsize('P') == 8 and sysconfig.get_platform().lower() == {'x64': 'win-amd64', 'arm64': 'win-arm64'}.get(os.environ.get('ARCH')) and any(p.lower().endswith(r'lib\site-packages') for p in sys.path); raise SystemExit(0 if ok else 1)" >>"%LOG%" 2>&1
+"%~1\python.exe" -I -c "import os, sys, struct, site, sysconfig; ok = sys.implementation.name == 'cpython' and sys.version_info[:3] == (3, 14, 10) and struct.calcsize('P') == 8 and sysconfig.get_platform().lower() == {'x64': 'win-amd64', 'arm64': 'win-arm64'}.get(os.environ.get('ARCH')) and any(p.lower().endswith(r'lib\site-packages') for p in sys.path); raise SystemExit(0 if ok else 1)" >>"%LOG%" 2>&1
 if errorlevel 1 exit /b 1
 "%~1\python.exe" -I -c "import sys; sys.path.insert(0, sys.argv[1]); from pip._internal.cli.main import main; raise SystemExit(main(sys.argv[2:]))" "%~1\pip.whl" --version >>"%LOG%" 2>&1
 exit /b %ERRORLEVEL%
@@ -686,14 +686,14 @@ exit /b %PACKAGE_TRANSACTION_CODE%
 
 :CheckDependencyLock
 set "PIP_REQUIREMENTS_SHA256="
-if /I "%ARCH%"=="x64" set "PIP_REQUIREMENTS_SHA256=5831d88407b86eddd900c13eb699dd0b789c59189683a13e9d97bbf3be86cb00"
+if /I "%ARCH%"=="x64" set "PIP_REQUIREMENTS_SHA256=fae1f402e02ef4b4f35a79dbc0ac5ba5a0585c5e6912478c61602a77a1e165a6"
 if not defined PIP_REQUIREMENTS_SHA256 exit /b 1
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $item=Get-Item -LiteralPath $env:PIP_REQUIREMENTS -Force; if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){throw 'Dependency lock is unsafe'}; $stream=[IO.File]::OpenRead($item.FullName); $sha=[Security.Cryptography.SHA256]::Create(); try{$digest=([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-',''); if($digest -ne $env:PIP_REQUIREMENTS_SHA256){throw 'Dependency lock SHA-256 mismatch'}}finally{$stream.Dispose();$sha.Dispose()}" >>"%LOG%" 2>&1
 exit /b %ERRORLEVEL%
 
 :ValidatePipRequirements
 set "PIP_REQUIREMENTS_SHA256="
-if /I "%ARCH%"=="x64" set "PIP_REQUIREMENTS_SHA256=5831d88407b86eddd900c13eb699dd0b789c59189683a13e9d97bbf3be86cb00"
+if /I "%ARCH%"=="x64" set "PIP_REQUIREMENTS_SHA256=fae1f402e02ef4b4f35a79dbc0ac5ba5a0585c5e6912478c61602a77a1e165a6"
 if not defined PIP_REQUIREMENTS_SHA256 exit /b 1
 "%APP_PY%" -I -c "import hashlib, os, stat; from pathlib import Path; path=Path(os.environ['PIP_REQUIREMENTS']); info=path.stat(follow_symlinks=False); assert stat.S_ISREG(info.st_mode) and not path.is_symlink() and not (getattr(info, 'st_file_attributes', 0) & 1024), 'Dependency lock is unsafe'; assert hashlib.sha256(path.read_bytes()).hexdigest() == os.environ['PIP_REQUIREMENTS_SHA256'], 'Dependency lock SHA-256 mismatch'" >>"%LOG%" 2>&1
 if not errorlevel 1 exit /b 0
